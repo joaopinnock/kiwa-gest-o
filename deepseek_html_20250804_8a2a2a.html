@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiwa Seguros - Gestão de Carteira</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --kiwa-blue: #1a4a8d;
+            --kiwa-light: #e6f0ff;
+        }
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .kiwa-sidebar {
+            background: var(--kiwa-blue);
+            min-height: 100vh;
+            color: white;
+        }
+        .kiwa-card {
+            border-left: 4px solid var(--kiwa-blue);
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+        }
+        .kiwa-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .module-section {
+            display: none;
+        }
+        .module-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .urgent-alert {
+            background-color: #fff0f0;
+            border-left: 4px solid #dc3545;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { background-color: #fff0f0; }
+            50% { background-color: #ffe0e0; }
+            100% { background-color: #fff0f0; }
+        }
+        .kiwa-badge {
+            font-weight: normal;
+            padding: 5px 10px;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Menu Lateral -->
+            <div class="col-lg-2 col-md-3 kiwa-sidebar p-0">
+                <div class="text-center p-4">
+                    <h4 class="mb-0">Kiwa Seguros</h4>
+                    <small class="text-light">Gestão de Carteira</small>
+                </div>
+                
+                <ul class="nav flex-column p-3">
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-white py-2 rounded active module-link" href="#" data-module="dashboard">
+                            <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-white py-2 rounded module-link" href="#" data-module="clientes">
+                            <i class="bi bi-people me-2"></i> Clientes
+                        </a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-white py-2 rounded module-link" href="#" data-module="apolices">
+                            <i class="bi bi-file-earmark-text me-2"></i> Apólices
+                        </a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-white py-2 rounded module-link" href="#" data-module="sinistros">
+                            <i class="bi bi-exclamation-triangle me-2"></i> Sinistros
+                        </a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-white py-2 rounded module-link" href="#" data-module="financeiro">
+                            <i class="bi bi-cash-coin me-2"></i> Financeiro
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white py-2 rounded module-link" href="#" data-module="interacoes">
+                            <i class="bi bi-chat-dots me-2"></i> Interações
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="p-3 text-center position-absolute bottom-0 start-0 end-0">
+                    <small class="text-light">ANGOLA</small>
+                </div>
+            </div>
+
+            <!-- Conteúdo Principal -->
+            <div class="col-lg-10 col-md-9 p-4">
+                <!-- Dashboard -->
+                <section id="dashboard" class="module-section active">
+                    <h3 class="mb-4"><i class="bi bi-speedometer2 me-2"></i> Dashboard</h3>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-3 mb-3">
+                            <div class="card kiwa-card">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-primary p-3 rounded me-3">
+                                            <i class="bi bi-people fs-2 text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="text-muted mb-1">Clientes</h6>
+                                            <h3 class="mb-0">142</h3>
+                                            <span class="badge bg-success mt-1">
+                                                <i class="bi bi-arrow-up"></i> 8% este mês
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3 mb-3">
+                            <div class="card kiwa-card">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-warning p-3 rounded me-3">
+                                            <i class="bi bi-file-earmark-text fs-2 text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="text-muted mb-1">Apólices Ativas</h6>
+                                            <h3 class="mb-0">89</h3>
+                                            <span class="badge bg-danger mt-1">
+                                                <i class="bi bi-exclamation-triangle"></i> 12 a vencer
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3 mb-3">
+                            <div class="card kiwa-card">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-danger p-3 rounded me-3">
+                                            <i class="bi bi-exclamation-triangle fs-2 text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="text-muted mb-1">Sinistros</h6>
+                                            <h3 class="mb-0">7</h3>
+                                            <span class="badge bg-warning text-dark mt-1">
+                                                <i class="bi bi-hourglass"></i> 3 em análise
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3 mb-3">
+                            <div class="card kiwa-card">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-success p-3 rounded me-3">
+                                            <i class="bi bi-cash-coin fs-2 text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="text-muted mb-1">Comissões (kz)</h6>
+                                            <h3 class="mb-0">2.4M</h3>
+                                            <span class="badge bg-danger mt-1">
+                                                <i class="bi bi-clock"></i> 340k pendentes
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card">
+                                <div class="card-header bg-light">
+                                    <h6 class="mb-0">Distribuição de Apólices</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div style="height: 300px; position: relative;">
+                                        <canvas id="apolicesChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="card">
+                                <div class="card-header bg-light">
+                                    <h6 class="mb-0">Sinistros por Província</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div style="height: 300px; position: relative;">
+                                        <canvas id="sinistrosChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-12">
+                            <div class="card border-danger">
+                                <div class="card-header bg-danger text-white">
+                                    <i class="bi bi-bell me-2"></i> Alertas Urgentes
+                                </div>
+                                <div class="card-body p-0">
+                                    <div class="urgent-alert p-3 d-flex justify-content-between align-items-center border-bottom">
+                                        <div>
+                                            <i class="bi bi-exclamation-circle text-danger me-2"></i>
+                                            <strong>Apólice #AP-2023-089</strong> vence em 3 dias (João Manuel)
+                                        </div>
+                                        <button class="btn btn-sm btn-outline-danger">
+                                            Renovar
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="urgent-alert p-3 d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <i class="bi bi-exclamation-circle text-danger me-2"></i>
+                                            <strong>PetroAngola</strong> sem contato há 30 dias
+                                        </div>
+                                        <button class="btn btn-sm btn-outline-danger">
+                                            Contactar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Clientes -->
+                <section id="clientes" class="module-section">
+                    <h3 class="mb-4"><i class="bi bi-people me-2"></i> Gestão de Clientes</h3>
+                    
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <button class="btn btn-primary">
+                                    <i class="bi bi-plus-circle me-2"></i> Novo Cliente
+                                </button>
+                                <div class="col-md-5">
+                                    <input type="text" class="form-control" placeholder="Pesquisar cliente...">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Cliente</th>
+                                            <th>Tipo</th>
+                                            <th>Contacto</th>
+                                            <th>Localização</th>
+                                            <th>Apólices</th>
+                                            <th>Último Contato</th>
+                                            <th>Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>CLI-001</td>
+                                            <td>
+                                                <strong>João Manuel</strong>
+                                                <div class="text-muted small">joao@email.com</div>
+                                            </td>
+                                            <td><span class="kiwa-badge bg-info">Particular</span></td>
+                                            <td>+244 912 345 678</td>
+                                            <td>Luanda</td>
+                                            <td><span class="kiwa-badge bg-primary">3</span></td>
+                                            <td>15/10/2023</td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary me-1">
+                                                    <i class="bi bi-eye"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-warning">
+                                                    <i class="bi bi-pencil"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>CLI-002</td>
+                                            <td>
+                                                <strong>PetroAngola</strong>
+                                                <div class="text-muted small">contato@petroangola.ao</div>
+                                            </td>
+                                            <td><span class="kiwa-badge bg-warning">Empresa</span></td>
+                                            <td>+244 222 111 000</td>
+                                            <td>Cabinda</td>
+                                            <td><span class="kiwa-badge bg-primary">12</span></td>
+                                            <td>30/09/2023</td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary me-1">
+                                                    <i class="bi bi-eye"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-warning">
+                                                    <i class="bi bi-pencil"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Outras seções -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Navegação entre módulos
+        document.querySelectorAll('.module-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remover classe ativa de todos os links
+                document.querySelectorAll('.module-link').forEach(el => {
+                    el.classList.remove('active');
+                });
+                
+                // Adicionar classe ativa ao link clicado
+                this.classList.add('active');
+                
+                // Esconder todas as seções
+                document.querySelectorAll('.module-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Mostrar a seção correspondente
+                const targetModule = this.getAttribute('data-module');
+                document.getElementById(targetModule).classList.add('active');
+            });
+        });
+
+        // Inicializar gráficos
+        function initCharts() {
+            // Gráfico de Apólices
+            const apolicesCtx = document.getElementById('apolicesChart').getContext('2d');
+            new Chart(apolicesCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['Vida', 'Automóvel', 'Saúde', 'Propriedade', 'Outros'],
+                    datasets: [{
+                        data: [35, 25, 20, 15, 5],
+                        backgroundColor: ['#1a4a8d', '#2c6fc0', '#4a9fe3', '#7dc4f7', '#b3e0ff']
+                    }]
+                }
+            });
+
+            // Gráfico de Sinistros
+            const sinistrosCtx = document.getElementById('sinistrosChart').getContext('2d');
+            new Chart(sinistrosCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Luanda', 'Huíla', 'Cabinda', 'Benguela', 'Huambo'],
+                    datasets: [{
+                        label: 'Sinistros Registrados',
+                        data: [12, 8, 5, 3, 7],
+                        backgroundColor: '#e74c3c'
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        // Inicializar gráficos quando a página carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            initCharts();
+        });
+    </script>
+</body>
+</html>
